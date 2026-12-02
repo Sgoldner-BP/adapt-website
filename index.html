@@ -110,6 +110,10 @@ section{padding-block:clamp(56px,8vw,96px)}
 .step h3 .letter{color:var(--orange-text)}
 .step p{color:var(--muted)}
 .step .move{display:block;font-family:var(--body);font-weight:600;font-size:0.95rem;color:var(--blue)}
+.five{margin:0}
+.five img{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}
+.five figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:0.95rem}
+@media (max-width:1100px){.five img{max-width:440px}}
 
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px}
@@ -207,7 +211,7 @@ footer .wrap{display:flex;flex-direction:column;gap:14px}
       <div class="stack narrow">
         <span class="eyebrow">How it works</span>
         <h2>A quick screen, then five steps</h2>
-        <p class="lede">Each step gives you one Resilience Movement, built around your skill. Most people can set up all five in about an hour; after that it's a few minutes a day and a test once a week.</p>
+        <p class="lede">Each step is built around your limited and painful skill. 6 movements: 2 for where you are, 4 to get you where you want to be. Most people can set up all 6 in about an hour; after that it's a few minutes a day and a test once a week.</p>
       </div>
       <ol class="steps">
         <li class="step"><span class="num zero">0</span><h3>Pre-ADAPT Screening</h3><p>A checklist of warning signs and health questions, so anything that needs a professional's eyes gets them first.</p></li>
@@ -217,6 +221,13 @@ footer .wrap{display:flex;flex-direction:column;gap:14px}
         <li class="step"><span class="num">4</span><h3><span class="letter">P</span>rogram <span class="move">Overload Exercise</span></h3><p>Swap one exercise in your workout for a version that improves the same movement without flaring things up.</p></li>
         <li class="step"><span class="num">5</span><h3><span class="letter">T</span>rack <span class="move">All five</span></h3><p>Check off the daily movements and log the weekly test. Two weeks shows the trend, so you know what to change next.</p></li>
       </ol>
+      <figure class="five">
+        <picture>
+          <source media="(max-width:1100px)" srcset="img/five-movements-phone.webp" type="image/webp" width="800" height="1738">
+          <img src="img/five-movements.webp" alt="Sam's five Resilience Movements for his tornado kick. Painful Skill: Tornado Kick, a red circle on the painful hip. Causes left hip to hurt and impairs performance. Testing Movement: Standing Crux Hold, a red circle on the painful hip and a blue arrow up for driving the knee up. Measures pain in safe, controlled, and reliable manner. Pain-Free Motion: Rock to Cobra, Leg Wide, shown as two positions, rock and cobra, with a two-way arrow between them and a green check. Visits the painful range with zero pain. Contraction Couplet: away from the pain, Iso Step Up, with a blue arrow down for pressing the foot down; into the pain, Single-Leg Bear Plank; a green check on each. Two holds, into and away from the pain: up to 2 points above usual pain level during, back to usual shortly after. Overload Exercise: Sandbag Squat, with a green check. A modified regular workout exercise: up to 2 points above usual pain level during, back to usual shortly after." width="1600" height="622" loading="lazy">
+        </picture>
+        <figcaption>One real example, Sam's own: the five Resilience Movements for his tornado kick.</figcaption>
+      </figure>
     </div>
   </section>
 
