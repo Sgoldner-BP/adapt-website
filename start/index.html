@@ -307,7 +307,7 @@ function view(){
     <div class="stack" style="gap:8px"><b>Is it part of a sport or training, or an everyday task?</b>${seg("ctx",[["sport","Sport or training"],["daily","Everyday task"]],"Sport or everyday")}
     <p class="fine">Everyday tasks count. Standing for 15 minutes, sitting through a movie, or carrying groceries up the stairs can be your skill just like a handstand or a takedown can.</p></div>
   </div>
-  <div class="card"><h2>4. Your screening</h2><p>${nFlags?`From ${esc(sd)}: ${nFlags} question${nFlags===1?"":"s"} answered Yes. Sam will talk with you before you pay.`:`From ${esc(sd)}: no red flags or health flags.`}</p><p class="fine">Your answers come with this form. <a href="${ROOT}redflagscreen/">Retake the Red Flag Screen</a> if anything has changed.</p></div>
+  <div class="card"><h2>4. Your Red Flag Screen</h2><p>${nFlags?`From ${esc(sd)}: ${nFlags} question${nFlags===1?"":"s"} answered Yes. Sam will talk with you before you pay.`:`From ${esc(sd)}: no red flags or health flags.`}</p><p class="fine">Your answers come with this form. <a href="${ROOT}redflagscreen/">Retake the Red Flag Screen</a> if anything has changed.</p></div>
   <div class="card"><h2>5. The agreement</h2><p class="fine">${esc(AGREEMENT_VERSION)}</p>
     <div class="agree ${S.openText?"open":""}" tabindex="0" aria-label="ADAPT client agreement">${document.getElementById("agreement-text").innerHTML}</div>
     <div><button type="button" class="linkbtn" data-open="1">${S.openText?"Show less":"Show the whole agreement"}</button></div>
@@ -320,7 +320,7 @@ function doneView(){
   const late=!!(S.result&&S.result.late), opt=(S.result&&S.result.option)||S.option, o=OPTIONS[opt], price=(S.result&&S.result.price)||o.price;
   const oname = late ? "ADAPT Guided (moving up from ADAPT Starter)" : o.name;
   if((S.result&&S.result.flagged) || flagged(screen)) return `<div class="stack" style="gap:10px"><span class="eyebrow">Agreement accepted</span><h1>Thanks, ${esc(S.name.split(" ")[0])}</h1></div>
-    <div class="card"><p>Because one or more of your screening answers was Yes, Sam will message you before you pay, to talk it through. He replies within 2 business days.</p><p class="fine">A copy of your agreement is on its way to ${esc(S.email)}.</p></div>`;
+    <div class="card"><p>Because one or more of your Red Flag Screen answers was Yes, Sam will message you before you pay, to talk it through. He replies within 2 business days.</p><p class="fine">A copy of your agreement is on its way to ${esc(S.email)}.</p></div>`;
   return `<div class="stack" style="gap:10px"><span class="eyebrow">Agreement accepted</span><h1>Thanks, ${esc(S.name.split(" ")[0])}</h1></div>
     <div class="card"><p>Next: pay for ${esc(oname)} (${money(price)}).${late?" Since you're past the 2 weeks after your ADAPT Starter call, it's the renewal price.":""} ${o.booking?"Sam confirms your payment and sends you a link to book your first call within 24 hours.":"Sam confirms your payment and updates your plan in the ADAPT app within 24 hours."}</p><div><a class="btn btn-primary" href="${ROOT}pay/?o=${opt}&p=${price}${late?"&from=starter":""}">Go to payment</a></div><p class="fine">A copy of your agreement is on its way to ${esc(S.email)}.</p></div>`;
 }
@@ -360,7 +360,7 @@ function send(){
       if(j && j.ok){ S.result=j; S.done=true;
         try{ localStorage.setItem("adapt-agreement", JSON.stringify({option:j.option||S.option, id:j.id, date:new Date().toLocaleDateString("en-CA")})); }catch(e){}
         render(); window.scrollTo(0,0); return; }
-      const why={name:"Sign by typing your full legal name, first and last.", email:"Check your email address.", screening:"Your screening answers didn't come through. Retake the screening, then come back.", busy:"The form is busy right now. Try again in a few minutes."};
+      const why={name:"Sign by typing your full legal name, first and last.", email:"Check your email address.", screening:"Your Red Flag Screen answers didn't come through. Retake it, then come back.", busy:"The form is busy right now. Try again in a few minutes."};
       S.errors=[why[j&&j.error]||"Something went wrong saving your agreement. Try again, or email sam@adaptbeyondpain.com."]; render(); window.scrollTo({top:0,behavior:"smooth"});
     }).catch(()=>{ S.sending=false; S.errors=["Your agreement didn't send. Check your connection and try again, or email sam@adaptbeyondpain.com."]; render(); window.scrollTo({top:0,behavior:"smooth"}); });
 }
