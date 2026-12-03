@@ -285,8 +285,8 @@ function optCard(k){ const o=OPTIONS[k];
 const seg = (key, list, label) => `<div class="seg" role="group" aria-label="${esc(label)}">${list.map(([v,l])=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${esc(l)}</button>`).join("")}</div>`;
 
 function view(){
-  if(!screen) return `<div class="stack" style="gap:10px"><span class="eyebrow">Work with Sam</span><h1>Start with the screening</h1></div>
-    <div class="card"><p>Before the agreement, take the Pre-ADAPT Screening. It takes about 5 minutes, and your answers come with you to this page.</p><div><a class="btn btn-primary" href="${ROOT}screening/">Take the screening</a></div></div>`;
+  if(!screen) return `<div class="stack" style="gap:10px"><span class="eyebrow">Work with Sam</span><h1>Start with the Red Flag Screen</h1></div>
+    <div class="card"><p>Before the agreement, take the Pre-ADAPT Red Flag Screen. It takes about 5 minutes, and your answers come with you to this page.</p><div><a class="btn btn-primary" href="${ROOT}redflagscreen/">Take the Red Flag Screen</a></div></div>`;
   if(S.done) return doneView();
   const sd = new Date(screen.date+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
   const nFlags = (screen.rf.match(/y/g)||[]).length + (screen.hh.match(/y/g)||[]).length;
@@ -307,7 +307,7 @@ function view(){
     <div class="stack" style="gap:8px"><b>Is it part of a sport or training, or an everyday task?</b>${seg("ctx",[["sport","Sport or training"],["daily","Everyday task"]],"Sport or everyday")}
     <p class="fine">Everyday tasks count. Standing for 15 minutes, sitting through a movie, or carrying groceries up the stairs can be your skill just like a handstand or a takedown can.</p></div>
   </div>
-  <div class="card"><h2>4. Your screening</h2><p>${nFlags?`From ${esc(sd)}: ${nFlags} question${nFlags===1?"":"s"} answered Yes. Sam will talk with you before you pay.`:`From ${esc(sd)}: no red flags or health flags.`}</p><p class="fine">Your answers come with this form. <a href="${ROOT}screening/">Retake the screening</a> if anything has changed.</p></div>
+  <div class="card"><h2>4. Your screening</h2><p>${nFlags?`From ${esc(sd)}: ${nFlags} question${nFlags===1?"":"s"} answered Yes. Sam will talk with you before you pay.`:`From ${esc(sd)}: no red flags or health flags.`}</p><p class="fine">Your answers come with this form. <a href="${ROOT}redflagscreen/">Retake the Red Flag Screen</a> if anything has changed.</p></div>
   <div class="card"><h2>5. The agreement</h2><p class="fine">${esc(AGREEMENT_VERSION)}</p>
     <div class="agree ${S.openText?"open":""}" tabindex="0" aria-label="ADAPT client agreement">${document.getElementById("agreement-text").innerHTML}</div>
     <div><button type="button" class="linkbtn" data-open="1">${S.openText?"Show less":"Show the whole agreement"}</button></div>
